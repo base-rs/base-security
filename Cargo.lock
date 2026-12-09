@@ -174,7 +174,6 @@ version = "0.0.0"
 dependencies = [
  "bake",
  "bake-agent-context",
- "bake-cargo",
  "base-project",
  "flate2",
  "tar",

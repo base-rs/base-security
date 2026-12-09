@@ -5,12 +5,11 @@ edition = "2024"
 publish = false
 
 [dependencies]
-bake = ">=0.20, <1"
+bake = ">=0.20"
 base-project = ">=0.1.8"
 
 [dev-dependencies]
-bake-agent-context = "0.4.0"
-bake-cargo = ">=0.5.3"
+bake-agent-context = ">=0.4.0"
 flate2 = "1.1.10"
 tar = "0.4.46"
 tempfile = "3.27.0"
