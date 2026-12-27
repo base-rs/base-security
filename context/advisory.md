@@ -14,7 +14,7 @@ Reports arrive through private vulnerability reporting. If the repository does n
 
 Until the advisory is published, do not reveal the vulnerability, its location, or its severity in public issues, pull requests, commits, branches, CI runs, release notes, or audit records. Coordinate in the advisory, and work in its temporary private fork or in a private temporary directory created with `mktemp -d`. Run code supplied by a reporter, including reproductions, only in an isolated environment such as a container or virtual machine.
 
-Accepting or closing a report, merging the fix, approving the release, and publishing the advisory are maintainer decisions. Prepare each step and propose it with its evidence; do not push, comment, or change anything on GitHub unless a maintainer asks for that step.
+Accepting or closing a report, merging the fix, merging the release pull request, and publishing the advisory are maintainer decisions. Prepare each step and propose it with its evidence; do not push, comment, or change anything on GitHub unless a maintainer asks for that step.
 
 ## Triage the report
 
@@ -79,8 +79,8 @@ Set the affected products on the draft: the crates.io ecosystem, the package, th
 
 Merging the fix discloses it, so prepare everything before merging: the fix, its release notes entry, the version bump, and the advisory description and affected products. Agreeing an embargo with other parties, and sharing advisory details outside the advisory, are maintainer decisions. While an embargo applies, do not merge the fix, publish the advisory, or submit it elsewhere until it ends.
 
-1. Once a maintainer merges the fix from the advisory page, open the release pull request immediately, following `base-project-releasing`. The commit GitHub creates when merging from the advisory cannot be relied on to carry a `Release:` trailer, so the release needs its own pull request. Describe the fix in `releases.md` in one line at the level of the advisory title, without exploit details, and link the advisory, using the CVE as link text when it is assigned and the GHSA identifier otherwise.
-2. Ask the maintainers to approve the release publication as soon as checks pass, keeping the interval between disclosure and release short.
+1. Once a maintainer merges the fix from the advisory page, open the release pull request immediately, following `base-project-releasing`. Merging from the advisory page does not start the publish workflow, and the release notes must come from `main`'s history once the fix is there, so the release needs its own pull request. Describe the fix in `releases.md` in one line at the level of the advisory title, without exploit details, and link the advisory, using the CVE as link text when it is assigned and the GHSA identifier otherwise.
+2. Ask the maintainers to merge the release pull request as soon as checks pass, keeping the interval between disclosure and release short. Merging it publishes the release; there is no approval step afterwards.
 3. After the patched crate is available on crates.io, confirm the affected products match what was released.
 4. Propose publication to the maintainers once the description, severity, and credits are final. Publishing deletes the temporary private fork.
 5. Propose submitting the advisory to the [RustSec Advisory Database](https://github.com/rustsec/advisory-db) so `cargo audit` reports it. Yanking affected versions breaks dependent builds, so propose it only when the risk justifies that.
